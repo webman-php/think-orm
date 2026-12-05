@@ -6,6 +6,7 @@ namespace Webman\ThinkOrm;
 
 use DateInterval;
 use DateTimeInterface;
+use Webman\ThinkCache\TagSet;
 use Psr\SimpleCache\CacheInterface;
 use Psr\SimpleCache\InvalidArgumentException;
 use ReflectionException;
@@ -140,5 +141,18 @@ class ThinkCache implements CacheInterface
     public function dec(string $name, float|int $step = 1): mixed
     {
         return Cache::dec($name, $step);
+    }
+
+    /**
+     * Get a cache tag
+     *
+     * @access public
+     * @param array|string $name Tag name
+     * @return TagSet
+     * @throws ReflectionException
+     */
+    public function tag(array|string $name): TagSet
+    {
+        return Cache::tag($name);
     }
 }
